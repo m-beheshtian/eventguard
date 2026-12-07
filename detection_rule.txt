@@ -1,0 +1,16 @@
+title: Detect Brute Force SSH Attempts and Privilege Escalation
+logsource:
+  category: sshd
+  product: linux
+detection:
+  selection:
+    Message: "Failed password" or "Invalid user"
+    SourceIP: not in ("127.0.0.1", "localhost")
+    DestinationPort: 22
+  condition: selection
+false_positives:
+  - Legitimate automated system maintenance
+  - Known internal tooling
+  - Scheduled backups or testing
+throttle: 300
+priority: 1
