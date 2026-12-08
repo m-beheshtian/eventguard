@@ -1,0 +1,12 @@
+title: Suspicious Root Command Execution and Repeated Backdoor User Creation
+logsource:
+  category: login
+  product: linux
+detection:
+  selection:
+    Message:
+      - "sudo:.*COMMAND=/bin/cat /etc/shadow"
+      - "sudo:.*COMMAND=/usr/bin/docker ps"
+    Process:
+      - "useradd.*name=svc_backdoor.*UID=0.*GID=0"
+  condition: selection
